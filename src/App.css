@@ -1,0 +1,153 @@
+/* 🦇 Bats animation */
+.bats, .bats2 {
+  position: absolute;
+  top: 20%;
+  width: 100%;
+  height: 100%;
+  background-image: url('https://i.ibb.co/tK1P4zH/bat-silhouette.png'); /* transparent bat image */
+  background-repeat: repeat-x;
+  background-size: 60px 30px;
+  animation: flyBats 25s linear infinite;
+  opacity: 0.6;
+}
+
+.bats2 {
+  top: 50%;
+  animation-duration: 40s;
+  opacity: 0.4;
+}
+
+@keyframes flyBats {
+  from { background-position-x: 0; }
+  to { background-position-x: -2000px; }
+}
+
+/* ✨ Celestial confetti */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 999;
+}
+
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: hsl(calc(360 * var(--i) / 50), 80%, 70%);
+  top: 0;
+  left: calc(2% * var(--i));
+  animation: fallConfetti 4s linear infinite;
+  opacity: 0.8;
+  border-radius: 50%;
+}
+
+.confetti:nth-child(n) {
+  --i: calc(var(--n, 0) + 1);
+}
+
+@keyframes fallConfetti {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* ====== BAT ANIMATIONS ====== */
+.bat {
+  position: absolute;
+  width: 60px;
+  opacity: 0.8;
+  animation: flyAcross 20s linear infinite;
+}
+
+.bat1 {
+  top: 15%;
+  left: -100px;
+  animation-delay: 0s;
+}
+
+.bat2 {
+  top: 40%;
+  left: -150px;
+  animation-delay: 6s;
+}
+
+.bat3 {
+  top: 70%;
+  left: -120px;
+  animation-delay: 12s;
+}
+
+@keyframes flyAcross {
+  0% { transform: translateX(0) scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: translateX(50vw) translateY(-30px) rotate(10deg); opacity: 0.9; }
+  100% { transform: translateX(120vw) rotate(-10deg); opacity: 0; }
+}
+
+/* ====== CELESTIAL CONFETTI ====== */
+.confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: hsl(calc(360 * var(--hue)), 70%, 70%);
+  border-radius: 50%;
+  top: -10px;
+  left: calc(100% * var(--x));
+  animation: fall 4s linear forwards;
+  opacity: 0.8;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+/* Stars.css */
+.stars-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: black; /* Or any desired background */
+}
+
+.star {
+  position: absolute;
+  background-color: white;
+  border-radius: 50%;
+  opacity: 0; /* Start invisible */
+  animation: twinkle 5s infinite alternate; /* Twinkling animation */
+}
+
+@keyframes twinkle {
+  0% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.5); }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marquee 20s linear infinite;
+}
